@@ -5,7 +5,7 @@
 **Project:** Awlawiya — AI-Based Support Ticket Prioritization  
 **Program:** SDAIA Academy | Software Engineering Practices for AI Systems  
 **Participation:** Individual  
-**Status:** D1 and D2 verified; D3.A verified; D3 technical verification and project artifact available through Actions once the corresponding run reaches those steps. D3.B human review and D3.C release remain outstanding.
+**Status:** Day 1 and Day 2 verified; D3.A regression and repair verified. D3 technical tests, Docker Compose and the `awlawiya-stage-3` artifact have been verified in [run 49533232539](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49533232539). D3.B human review and D3.C release remain outstanding.
 
 This page is the **branch-based handoff**. The repository's `main` branch is the starter source and is **not** the link to use for the workshop submission at this stage.
 
@@ -55,6 +55,7 @@ awlawiya-stage-3/  (GitHub Actions downloadable artifact, not a source folder)
 | D3.A compile | [Compile gate run](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49528332480) | Python compilation passed |
 | D3.A controlled regression | [Intentional red run](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49528601536) | Expected: 13 passed, 1 failed at score 0.5 |
 | D3.A repair | [Repaired run](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49528729652) | 14 tests, Ruff and mypy passed |
+| D3 technical build | [Run 49533232539](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49533232539) | 14 tests, Python compile, real Compose smoke, host-port and image-label checks passed; generated `awlawiya-stage-3` artifact ID `16876146338` |
 | D3.B/D3.C | [Open peer/instructor review](https://github.com/FNafisa/awlawiya-Fahad/pull/1) | Review acceptance and release not yet completed |
 
 ## What remains for official release evidence
