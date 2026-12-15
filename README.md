@@ -423,7 +423,7 @@ The repaired Stage 3 run's **overall** result is not green because the human-rev
 
 **Not yet verified.** No `v1.0.0` release, GHCR image digest or temporary staging result is claimed. The workflow already contains separate publish and staging jobs, which should only run after a verified review, merge and new release tag.
 
-See [ARCHITECTURE.md](ARCHITECTURE.md) for the HTTP and release architecture and [Pull Request #1](https://github.com/FNafisa/awlawiya-Fahad/pull/1) for current review status.
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the HTTP and release architecture, [Technical Assessment and Submission Audit](docs/AWLAWIYA_TECHNICAL_AUDIT.md) for the instructor-criteria evidence matrix, and [Pull Request #1](https://github.com/FNafisa/awlawiya-Fahad/pull/1) for current review status.
 
 ## Architecture and Evidence
 
