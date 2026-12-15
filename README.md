@@ -30,10 +30,10 @@ reproducible and deployable service.
 | Day | Topic | Status |
 |-----|-------|--------|
 | Day 1 | From a Model to an API Service | ✅ Completed |
-| Day 2 | Docker and Docker Compose | Pending |
+| Day 2 | Docker and Docker Compose | ✅ Completed |
 | Day 3 | CI/CD, Code Review and Release | Pending |
 
-## How to reproduce
+## How to Reproduce
 
 ### Day 1 – Google Colab
 
@@ -42,22 +42,59 @@ reproducible and deployable service.
 3. Run the setup cells and the Day 1 sections sequentially.
 4. Run the automated tests and review the API responses in D1.C.
 
-### Docker Compose
+### Day 2 – Docker and Docker Compose
 
-The following steps will be verified during the upcoming
-workshop stages.
+1. Continue using the same Awlawiya notebook.
+2. Run the setup and completed Day 1 sections if the runtime has been reset.
+3. Run the Day 2 project file cells sequentially.
+4. Execute the automated behavior tests in D2.C.
+5. Set `STAGE = 2` and commit the notebook to GitHub.
+6. Open the corresponding GitHub Actions workflow to verify the Docker image build, container readiness and HTTP smoke tests.
 
-1. Open the final merged notebook. *(Pending)*
-2. Open the successful Stage 3 GitHub Actions run and download
-   the `awlawiya-stage-3` artifact. *(Pending)*
-3. Extract the artifact and run the following commands from
-   its directory with Docker Compose available.
+The successful execution can be reviewed through the following links:
+
+- [Day 2 – Successful GitHub Actions Run #22](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49524974384)
+- [Day 2 – Verification Logs](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49524974384/job/152474040003)
+- [Day 2 – Download Project Artifact](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49524974384/artifacts/16869854791)
+
+### Running Docker Compose Locally
+
+With Docker Compose available, download and extract the
+`awlawiya-stage-2` artifact from the successful GitHub Actions
+run and execute the following commands from its directory.
 
 ```sh
 docker compose up --build --wait api
 docker compose run --rm --no-deps smoke
 docker compose down -v
 ```
+
+The API is accessible locally at the following address while
+the container is running:
+
+```text
+http://127.0.0.1:8081
+```
+
+The interactive API documentation is available at:
+
+```text
+http://127.0.0.1:8081/docs
+```
+
+Docker execution was verified through GitHub Actions.
+Local Docker execution has not been independently verified.
+
+### Day 3 – Final Reproduction
+
+The following steps will be completed during the final
+workshop stage.
+
+1. Open the final merged notebook. *(Pending)*
+2. Open the successful Stage 3 GitHub Actions run. *(Pending)*
+3. Download and extract the `awlawiya-stage-3` artifact. *(Pending)*
+4. Reproduce the service using Docker Compose.
+5. Verify the published image using its exact image digest. *(Pending)*
 
 ## API Contract
 
@@ -106,6 +143,15 @@ The model classified the ticket as normal priority.
 The returned score is a model output and should not be
 interpreted as a calibrated confidence level.
 
+### HTTP Response Codes
+
+| Status Code | Meaning |
+|-------------|---------|
+| 200 | The request was processed successfully. |
+| 404 | The requested endpoint does not exist. |
+| 422 | The request contains invalid input. |
+| 503 | The model is unavailable or not ready to serve predictions. |
+
 ## Testing and Verification
 
 ### Day 1 – API Testing
@@ -133,7 +179,7 @@ application remained operational even when the model was
 unavailable. This helped me understand the importance of
 distinguishing between application health and model readiness.
 
-### GitHub Actions
+#### GitHub Actions
 
 The Day 1 implementation was also successfully verified
 through GitHub Actions.
@@ -141,20 +187,216 @@ through GitHub Actions.
 - [Day 1 – Successful GitHub Actions Run #16](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49505120443)
 - [Day 1 – Verified Commit](https://github.com/FNafisa/awlawiya-Fahad/commit/0342605f254b0f364dc7358707fbce640a33e787)
 
+### Day 2 – Docker and Docker Compose
+
+During this exercise, I packaged the AI service developed on
+Day 1 using Docker and configured Docker Compose to manage
+the API and smoke test services.
+
+I added a descriptive title to the Docker image and reviewed
+how the application, model and dependencies are included
+during the image build process.
+
+I also changed the host port from 8000 to 8081 while maintaining
+the internal container port at 8000.
+
+What I found interesting is that we can change how we access
+the application externally without having to change the
+internal communication between the services.
+
+#### Docker Configuration
+
+| Configuration | Value |
+|---------------|-------|
+| Base Image | `python:3.12-slim` |
+| Working Directory | `/service` |
+| Image Tag | `awlawiya:workshop` |
+| Image Title | Awlawiya - AI-Based Support Ticket Prioritization |
+| Runtime User | `10001:10001` |
+| Host Address | `127.0.0.1:8081` |
+| Internal Container Port | `8000` |
+| Model Path | `/service/model/priority.json` |
+| Health Check Endpoint | `/ready` |
+| Health Check Interval | 2 seconds |
+| Health Check Timeout | 3 seconds |
+| Health Check Retries | 20 |
+
+#### Docker Compose Services
+
+| Service | Responsibility |
+|---------|----------------|
+| `api` | Runs the AI service and handles prediction requests. |
+| `smoke` | Performs HTTP checks to verify the behavior of the running service. |
+
+The smoke test service depends on the API service being healthy.
+This ensures that the verification process starts once the
+application is ready to serve predictions.
+
+#### Model Behavior Testing
+
+I introduced an additional test case to simulate a situation
+where the model file exists but contains no data, which could
+happen, for example, if a file transfer was interrupted.
+
+All 14 automated tests passed successfully in 0.56 seconds
+in Google Colab, including the additional test cases introduced
+throughout Day 1 and Day 2.
+
+| Scenario | Expected Behavior | Status |
+|----------|-------------------|--------|
+| Normal priority ticket | Classified as normal | ✅ Passed |
+| High priority ticket | Classified as high | ✅ Passed |
+| Score comparison | High-priority ticket receives a higher score | ✅ Passed |
+| Repeated prediction | Consistent prediction for the same input | ✅ Passed |
+| Missing model file | Application remains alive and reports model unavailability | ✅ Passed |
+| Empty model file | Application remains alive and reports model unavailability | ✅ Passed |
+| Corrupted model file | Application remains alive and reports model unavailability | ✅ Passed |
+| Model version verification | Correct model version is returned | ✅ Passed |
+
+#### Controlled Failure and Recovery
+
+To better understand how Docker Compose handles service
+readiness, I intentionally changed the readiness endpoint
+in the smoke test script from `/ready` to `/does-not-exist`.
+
+I expected the application to start normally while the
+readiness check failed due to the incorrect endpoint.
+
+What I found particularly interesting is that all 14 automated
+tests passed, the Docker image was built successfully and
+the application started normally. However, the overall
+workflow failed.
+
+After investigating the execution logs, I identified repeated
+HTTP 404 responses because the specified endpoint did not exist.
+
+Consequently, Docker marked the container as unhealthy and
+prevented the full smoke test from proceeding.
+
+The following messages were observed in the failed workflow.
+
+```text
+14 passed in 0.44s
+
+Application startup complete.
+
+GET /does-not-exist HTTP/1.1" 404 Not Found
+
+container build-api-1 is unhealthy
+```
+
+I restored the original readiness endpoint to `/ready` and
+committed the correction. The subsequent workflow completed
+successfully without requiring any changes to the application
+or prediction logic.
+
+#### Failure and Recovery Comparison
+
+| Verification | Run #21 – Intentional Failure | Run #22 – Recovery |
+|--------------|-------------------------------|--------------------|
+| Python Tests | ✅ 14 passed | ✅ 14 passed |
+| Docker Image Build | ✅ Passed | ✅ Passed |
+| Application Startup | ✅ Passed | ✅ Passed |
+| Readiness Endpoint | `/does-not-exist` | `/ready` |
+| Container Health | ❌ Unhealthy | ✅ Healthy |
+| Full HTTP Smoke Test | Blocked | ✅ Passed |
+| Overall Workflow | ❌ Failed | ✅ Passed |
+
+- [Intentional Failure – Run #21](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49523867873)
+- [Failure Investigation Logs](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49523867873/job/152470193201)
+- [Successful Recovery – Run #22](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49524974384)
+- [Successful Recovery Logs](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49524974384/job/152474040003)
+
+#### Docker and HTTP Smoke Test Results
+
+The following results were obtained from the successful
+GitHub Actions execution after correcting the readiness
+endpoint.
+
+```text
+14 passed in 0.46s
+
+Container build-api-1 Healthy
+
+PASS prediction=normal model=synthetic-lr-v1
+PASS prediction=high model=synthetic-lr-v1
+PASS invalid request=422
+PASS host address=127.0.0.1:8081
+PASS OCI title=Awlawiya - AI-Based Support Ticket Prioritization
+```
+
+| Verification | Observed Result | Status |
+|--------------|-----------------|--------|
+| Automated Tests | 14 passed in 0.46 seconds | ✅ Passed |
+| Normal Ticket Prediction | normal | ✅ Passed |
+| High Priority Ticket Prediction | high | ✅ Passed |
+| Invalid Request | HTTP 422 | ✅ Passed |
+| Model Version | synthetic-lr-v1 | ✅ Passed |
+| Container Health | Healthy | ✅ Passed |
+| Host Address | 127.0.0.1:8081 | ✅ Passed |
+| Image Title | Awlawiya - AI-Based Support Ticket Prioritization | ✅ Passed |
+| Stage 2 Artifact | Successfully generated | ✅ Passed |
+
+#### Key Takeaway
+
+One of the main takeaways for me from this exercise is that
+having a working application and passing all automated tests
+does not necessarily guarantee a successful deployment.
+
+The configuration, dependencies and communication between
+services are equally important and need to be verified
+as part of the deployment process.
+
+I also found the controlled failure exercise particularly
+useful because it allowed me to observe the impact of a
+configuration change, investigate the execution logs,
+identify the cause of the failure and verify the correction.
+
 ## Architecture and Evidence
 
-### Design Decision
+### Separation of Responsibilities
 
 One of the design decisions that I appreciated during this
 exercise is the separation of responsibilities between the
 API, prediction logic, model loading and configuration.
 
 For example, changing the location of the AI model only
-requires updating the MODEL_PATH environment variable,
+requires updating the `MODEL_PATH` environment variable,
 without having to modify the API routes or prediction logic.
 
 This makes the application easier to maintain and allows
 changes to be introduced independently.
+
+| Component | Responsibility |
+|-----------|----------------|
+| `app/main.py` | API endpoints, request validation and application lifecycle |
+| `app/domain.py` | Prediction logic and priority classification |
+| `app/model_adapter.py` | Model loading and scoring |
+| `app/settings.py` | Application configuration and model location |
+| `model/priority.json` | Pre-fitted model parameters |
+| `Dockerfile` | Application packaging and runtime configuration |
+| `compose.yaml` | Service coordination, networking and dependency management |
+| `scripts/smoke.py` | HTTP readiness and service behavior verification |
+| `tests/` | Automated testing and behavior verification |
+
+### Containerization Decisions
+
+During Day 2, I identified several design decisions that
+contribute to the maintainability and reliability of the
+service.
+
+- Packaging the existing application and model together
+  helps maintain a consistent execution environment.
+- Running the application under a non-root user limits
+  unnecessary privileges.
+- Binding the published port to localhost limits direct
+  access to the host machine.
+- Separating the host port from the container port provides
+  flexibility in deployment configuration.
+- Using model readiness as a dependency helps prevent
+  premature execution of subsequent service checks.
+- Performing HTTP smoke tests provides additional confidence
+  that the packaged application behaves as expected.
 
 ### Limitations
 
@@ -166,21 +408,52 @@ behaves as expected for the tested scenarios, they do not
 measure the model's accuracy or its ability to generalize
 to real-world support tickets.
 
+The current verification also focuses on functional behavior,
+container readiness and deployment configuration.
+
+Additional areas such as load testing, scalability, model
+performance monitoring, data drift and production security
+would require further assessment before considering a
+real-world deployment.
+
 ### Project Evidence
+
+#### Day 1 – Model API
 
 | Evidence | Reference |
 |----------|-----------|
-| Day 1 – API Contract Review | [102862b](https://github.com/FNafisa/awlawiya-Fahad/commit/102862b7f90787acc5db59c4e196681da5a2852c) |
-| Day 1 – Separation of Responsibilities | [c2c31db](https://github.com/FNafisa/awlawiya-Fahad/commit/c2c31dbea6e7e7f32c2c47a91735702d050015ca) |
-| Day 1 – Testing and Verification | [0342605](https://github.com/FNafisa/awlawiya-Fahad/commit/0342605f254b0f364dc7358707fbce640a33e787) |
-| Day 1 – Successful CI Run | [Run #16](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49505120443) |
+| API Contract Review | [102862b](https://github.com/FNafisa/awlawiya-Fahad/commit/102862b7f90787acc5db59c4e196681da5a2852c) |
+| Separation of Responsibilities | [c2c31db](https://github.com/FNafisa/awlawiya-Fahad/commit/c2c31dbea6e7e7f32c2c47a91735702d050015ca) |
+| Testing and Verification | [0342605](https://github.com/FNafisa/awlawiya-Fahad/commit/0342605f254b0f364dc7358707fbce640a33e787) |
+| Successful CI Run | [Run #16](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49505120443) |
+| Day 1 Documentation | [e560a46](https://github.com/FNafisa/awlawiya-Fahad/commit/e560a462847dddbc9b26b109df353aec7d9f8659) |
+
+#### Day 2 – Docker and Docker Compose
+
+| Evidence | Reference |
+|----------|-----------|
+| Docker Image Configuration | [9685201](https://github.com/FNafisa/awlawiya-Fahad/commit/9685201a2ab1d4ea370a44b8020e757f1e0d3732) |
+| Docker Compose Configuration | [2216537](https://github.com/FNafisa/awlawiya-Fahad/commit/2216537fe4e704f65532b29bbb073ea044296efe) |
+| Model Behavior Testing | [a5971cc](https://github.com/FNafisa/awlawiya-Fahad/commit/a5971cc68d28c8e85c9a9277b6fbf76713b973ef) |
+| Intentional Failure Commit | [8cf7667](https://github.com/FNafisa/awlawiya-Fahad/commit/8cf766727af1da1ad6d682991bfcffb42a36717f) |
+| Controlled Readiness Failure | [Run #21](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49523867873) |
+| Readiness Correction Commit | [94a4df4](https://github.com/FNafisa/awlawiya-Fahad/commit/94a4df4f4babf7308e852b8012879c8315ad31b9) |
+| Successful Recovery | [Run #22](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49524974384) |
+| Docker Compose Verification | [Passed](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49524974384/job/152474040003) |
+| HTTP Smoke Test | [Passed](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49524974384/job/152474040003) |
+| Live Host Port and Image Title | [Verified](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49524974384/job/152474040003) |
+| Stage 2 Artifact | [Download](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49524974384/artifacts/16869854791) |
+
+#### Day 3 – CI/CD, Code Review and Release
+
+| Evidence | Reference |
+|----------|-----------|
 | Architecture Documentation | Pending |
-| Docker Compose Verification | Pending |
-| HTTP Smoke Test | Pending |
-| Live Host Port and Image Title | Pending |
 | Reviewed Pull Request | Pending |
 | Failed Regression Test | Pending |
 | Repaired Regression Test | Pending |
+| Successful Stage 3 Workflow | Pending |
+| Final Merged Notebook | Pending |
 | Tagged Release | Pending |
 | Staging Verification | Pending |
 | Published Image Digest | Pending |
