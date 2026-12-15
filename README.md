@@ -1,5 +1,12 @@
 # Awlawiya | AI-Based Support Ticket Prioritization
 
+## Branch submission handoff
+
+**This repository is submitted from [`workshop/Fahad`](https://github.com/FNafisa/awlawiya-Fahad/tree/workshop/Fahad), not the unmerged `main` branch.** Start with [FAHAD_SUBMISSION.md](FAHAD_SUBMISSION.md) for the full evidence and submission checklist.
+
+**D3 technical verification:** [GitHub Actions run 49533232539](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49533232539) completed Python compilation, all 14 tests, Docker Compose, live host port / image label checks, and uploaded the `awlawiya-stage-3` artifact (ID `16876146338`). **The run's overall status remains red solely because the required human-review decision is still pending.** Publication and digest-based staging remain gated by that review.
+
+
 **Prepared by:** Fahad Alnafisa  
 **Workshop:** Software Engineering Practices for AI Systems  
 **Program:** SDAIA Academy — Software Engineering Practices for AI Systems
