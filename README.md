@@ -1,49 +1,187 @@
-# Awlawiya | Software Engineering Practices for AI Systems
+# Awlawiya | AI-Based Support Ticket Prioritization
 
-**Start with one notebook. Finish with a verified model service.** You will build a FastAPI API, run it with Docker Compose, and use GitHub Actions to publish and check the same project. This is a three-day workshop for learners who know basic Python. No fixed class hours and no separate capstone. Free Google and GitHub accounts are enough for the workshop path. You do not need a paid plan, a model API key, a personal access token, a GPU, or a billing setup.
+**Prepared by:** Fahad Alnafisa  
+**Workshop:** Software Engineering Practices for AI Systems  
+**Program:** SDAIA
 
-**[Open in Colab · Start here](https://colab.research.google.com/github/almiyead-rgb/awlawiya-ai-software-workshop/blob/ba4b857fe74eb5804fcf0a3395bdb7262a77b053/notebooks/Awlawiya.ipynb#scrollTo=start)** · [Jump to the daily Colab labs](#2-build-and-verify) · [Optional videos by day](VIDEOS.md)
+## What this service does
 
-[![Open student website](docs/assets/open-student-website.svg)](https://almiyead-rgb.github.io/awlawiya-ai-software-workshop/)
+Awlawiya is a simple AI-based service that helps support teams
+determine the priority of incoming tickets based on three inputs:
 
-[Create your own learner repository](https://github.com/almiyead-rgb/awlawiya-ai-software-workshop/generate)
+- The number of hours a ticket has been open.
+- The number of follow-ups received.
+- Whether the service has been interrupted.
 
-**Student guides:** [Set up, name, connect and save](STUDENT_GUIDE.md) · [README template](templates/LEARNER_README.md) · [Architecture template](templates/LEARNER_ARCHITECTURE.md) · [Final check and handoff](SUBMISSION.md#copyable-handoff) · [Evidence rubric and example](RUBRIC.md)
+Based on these inputs, the model suggests whether the ticket
+should be assigned a normal or high priority, along with a score
+and the model version used for the prediction.
 
-## 1. Set up once
+The service uses synthetic data for demonstration purposes and
+does not interact with or make changes to real support tickets.
 
-1. Get the instructor's workshop repository. Use **Use this template → Create a new repository** if offered, or create a repository from the full starter package with your instructor. Use a **private** learner repository unless you have permission to publish.
-2. In your repository, create `workshop/<your-id>` from `main`. Enable GitHub Actions if necessary. Ask the instructor how to grant review access privately. Never use the instructor's branch for your commits.
-3. Open `notebooks/Awlawiya.ipynb` in Colab, then choose **File → Save a copy in Drive** once. Upload the file from the starter package if the GitHub viewer cannot open a private notebook. Keep that one Drive copy for all three days. Run the Setup cell.
-4. Before class, add a short Markdown note in your Drive copy (for example, `Day 1 setup check`), then save it to your branch, path `notebooks/Awlawiya.ipynb`, using **File → Save a copy in GitHub**. Approve the official Colab integration only if your account permits it. Match the commit SHA in GitHub History and in the green Actions run. This checks Colab, GitHub access, and the Day 1 Python environment.
-5. Standard GitHub-hosted runners are free on public repositories. Private repositories use the account’s included allowance and policies. If Actions is blocked or the allowance is exhausted, use the instructor’s approved training repository instead of enabling billing or changing visibility. The instructor should independently test a learner-equivalent run of Docker, publishing, and reviewer package access. If student accounts cannot publish a package, arrange a permitted training repository before Day 3. Do not make a private repository public to fix a permission problem.
+The main objective of this exercise is to understand how software
+engineering practices can be applied to AI systems, starting from
+an existing model and gradually developing it into a testable,
+reproducible and deployable service.
 
-[Open the notebook file](notebooks/Awlawiya.ipynb) · [Workshop page source](docs/index.html)
+## Workshop Progress
 
-## 2. Build and verify
+| Day | Topic | Status |
+|-----|-------|--------|
+| Day 1 | From a Model to an API Service | ✅ Completed |
+| Day 2 | Docker and Docker Compose | Pending |
+| Day 3 | CI/CD, Code Review and Release | Pending |
 
-Click a lab below to jump straight to its instructions and code in Colab. These links open the public starter for reference. Save a Drive copy once, then do all three days in that same editable copy.
+## How to reproduce
 
-| Stage | Open the lab in Colab | You're ready to move on when… | Optional videos |
-|---|---|---|---|
-| **Day 1** | [D1.A: API contract](https://colab.research.google.com/github/almiyead-rgb/awlawiya-ai-software-workshop/blob/ba4b857fe74eb5804fcf0a3395bdb7262a77b053/notebooks/Awlawiya.ipynb#scrollTo=d1a) · [D1.B: service architecture and settings](https://colab.research.google.com/github/almiyead-rgb/awlawiya-ai-software-workshop/blob/ba4b857fe74eb5804fcf0a3395bdb7262a77b053/notebooks/Awlawiya.ipynb#scrollTo=d1b) · [D1.C: testing and first commit](https://colab.research.google.com/github/almiyead-rgb/awlawiya-ai-software-workshop/blob/ba4b857fe74eb5804fcf0a3395bdb7262a77b053/notebooks/Awlawiya.ipynb#scrollTo=d1c) | Your valid request scores, invalid data returns 422, and the Day 1 check is green. | [Day 1 videos](VIDEOS.md#day-1) |
-| **Day 2** | [D2.A: Dockerfile](https://colab.research.google.com/github/almiyead-rgb/awlawiya-ai-software-workshop/blob/ba4b857fe74eb5804fcf0a3395bdb7262a77b053/notebooks/Awlawiya.ipynb#scrollTo=d2a) · [D2.B: Compose readiness](https://colab.research.google.com/github/almiyead-rgb/awlawiya-ai-software-workshop/blob/ba4b857fe74eb5804fcf0a3395bdb7262a77b053/notebooks/Awlawiya.ipynb#scrollTo=d2b) · [D2.C: behavior tests and real Compose](https://colab.research.google.com/github/almiyead-rgb/awlawiya-ai-software-workshop/blob/ba4b857fe74eb5804fcf0a3395bdb7262a77b053/notebooks/Awlawiya.ipynb#scrollTo=d2c) | Compose reports both classes and invalid input=422 over HTTP; the live port mapping and image title are verified. | [Day 2 videos](VIDEOS.md#day-2) |
-| **Day 3** | [D3.A: CI regression and repair](https://colab.research.google.com/github/almiyead-rgb/awlawiya-ai-software-workshop/blob/ba4b857fe74eb5804fcf0a3395bdb7262a77b053/notebooks/Awlawiya.ipynb#scrollTo=d3a) · [D3.B: code review](https://colab.research.google.com/github/almiyead-rgb/awlawiya-ai-software-workshop/blob/ba4b857fe74eb5804fcf0a3395bdb7262a77b053/notebooks/Awlawiya.ipynb#scrollTo=d3b) · [D3.C: release and staging](https://colab.research.google.com/github/almiyead-rgb/awlawiya-ai-software-workshop/blob/ba4b857fe74eb5804fcf0a3395bdb7262a77b053/notebooks/Awlawiya.ipynb#scrollTo=d3c) | Staging passes after pulling the published digest in a fresh runner. | [Day 3 videos](VIDEOS.md#day-3) |
+### Day 1 – Google Colab
 
-Read the [course plan](COURSE_PLAN.md), [slide outline and lab map](docs/slides.txt), the [reference results](RUN_RESULTS.md), [daily glossary](GLOSSARY.md), [review and submission checklist](SUBMISSION.md), and [fix common issues](TROUBLESHOOTING.md).
+1. Open the [Awlawiya Notebook](https://github.com/FNafisa/awlawiya-Fahad/blob/workshop/Fahad/notebooks/Awlawiya.ipynb) in Google Colab.
+2. Set `STAGE = 1`.
+3. Run the setup cells and the Day 1 sections sequentially.
+4. Run the automated tests and review the API responses in D1.C.
 
-## 3. Save once per checkpoint (or more often)
+### Docker Compose
 
-- **Ctrl+S** saves your current file to Drive. **File → Save a copy in GitHub** writes your snapshot and commit to the same branch and path. No command line or manual Git credential is required for this route. Verify the commit in GitHub and wait for its Actions result.
-- If OAuth is restricted, use **File → Download → Download .ipynb**, then replace the same notebook file on your workshop branch through GitHub and commit. Keep the Drive copy as the source of truth.
-- At each session, reopen your **Drive copy**, run Setup, then run the file cells through the current day. Update the `STAGE` marker at the relevant checkpoint. Project code in scratch cells or runtime-only files is not transferred.
+The following steps will be verified during the upcoming
+workshop stages.
 
-## Why Colab and GitHub Actions?
+1. Open the final merged notebook. *(Pending)*
+2. Open the successful Stage 3 GitHub Actions run and download
+   the `awlawiya-stage-3` artifact. *(Pending)*
+3. Extract the artifact and run the following commands from
+   its directory with Docker Compose available.
 
-The notebook is your editable source. Actions extracts only literal, marked project files, not arbitrary notebook execution cells. It exercises the real Python app, Docker and Compose, and publishes/pulls the final image. The artifact from a green run contains the generated multi-file service; you do not have to manually copy every Python file to GitHub. The source notebook already contains future-day scaffolding; the milestone marker controls which files and checks are active.
+```sh
+docker compose up --build --wait api
+docker compose run --rm --no-deps smoke
+docker compose down -v
+```
 
-## Course alignment and sources
+## API Contract
 
-The Academy's [AE-204](https://sdaiaacademy.github.io/ae-204/) provides the workshop practice of identifying a change, implementing it, checking acceptance evidence, and reviewing it before merge. This original workshop is not the AE-204 syllabus and does not reproduce Academy lab materials. The mock support domain and data are synthetic.
+### Endpoints
 
-[FastAPI lifecycle testing](https://fastapi.tiangolo.com/advanced/testing-events/) · [Compose readiness](https://docs.docker.com/compose/how-tos/startup-order/) · [GitHub Actions image publication](https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images) · [Colab FAQ](https://research.google.com/colaboratory/faq.html)
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/health` | Checks whether the application is running. |
+| GET | `/ready` | Checks whether the model is loaded and ready. Returns 503 if unavailable. |
+| POST | `/v1/predict` | Validates the ticket details and returns a priority prediction. |
+
+### Input Requirements
+
+| Input | Data Type | Accepted Values |
+|-------|-----------|-----------------|
+| `hours_open` | Float | 0 to 720 hours |
+| `followups` | Integer | 0 to 30 |
+| `service_interrupted` | Boolean | True or False |
+
+### Example Request
+
+```json
+{
+  "hours_open": 2,
+  "followups": 0,
+  "service_interrupted": false
+}
+```
+
+### Observed Response
+
+The following response was obtained during the Day 1 testing
+exercise in Google Colab.
+
+**HTTP Status Code — 200 OK**
+
+```json
+{
+  "priority": "normal",
+  "score": 0.004084,
+  "model_version": "synthetic-lr-v1"
+}
+```
+
+The model classified the ticket as normal priority.
+The returned score is a model output and should not be
+interpreted as a calibrated confidence level.
+
+## Testing and Verification
+
+### Day 1 – API Testing
+
+Before running the tests, I expected the API to reject both
+string and fractional values for the number of follow-ups,
+since follow-ups represent discrete events that should be
+counted as whole numbers.
+
+To verify this assumption, I added an additional negative test
+case using 0.5 as the number of follow-ups.
+
+All 8 tests passed successfully in 0.34 seconds in Google Colab.
+
+| Scenario | Expected Result | Observed Result | Status |
+|----------|-----------------|-----------------|--------|
+| Valid ticket | 200 | 200 | ✅ Passed |
+| String value for follow-ups | 422 | 422 | ✅ Passed |
+| Fractional follow-up count | 422 | 422 | ✅ Passed |
+| Unavailable model readiness | 503 | 503 | ✅ Passed |
+| Application health with unavailable model | 200 | 200 | ✅ Passed |
+
+What I found interesting during this exercise is that the
+application remained operational even when the model was
+unavailable. This helped me understand the importance of
+distinguishing between application health and model readiness.
+
+### GitHub Actions
+
+The Day 1 implementation was also successfully verified
+through GitHub Actions.
+
+- [Day 1 – Successful GitHub Actions Run #16](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49505120443)
+- [Day 1 – Verified Commit](https://github.com/FNafisa/awlawiya-Fahad/commit/0342605f254b0f364dc7358707fbce640a33e787)
+
+## Architecture and Evidence
+
+### Design Decision
+
+One of the design decisions that I appreciated during this
+exercise is the separation of responsibilities between the
+API, prediction logic, model loading and configuration.
+
+For example, changing the location of the AI model only
+requires updating the MODEL_PATH environment variable,
+without having to modify the API routes or prediction logic.
+
+This makes the application easier to maintain and allows
+changes to be introduced independently.
+
+### Limitations
+
+The current implementation uses a pre-fitted model based
+on synthetic data.
+
+Although the automated tests confirm that the application
+behaves as expected for the tested scenarios, they do not
+measure the model's accuracy or its ability to generalize
+to real-world support tickets.
+
+### Project Evidence
+
+| Evidence | Reference |
+|----------|-----------|
+| Day 1 – API Contract Review | [102862b](https://github.com/FNafisa/awlawiya-Fahad/commit/102862b7f90787acc5db59c4e196681da5a2852c) |
+| Day 1 – Separation of Responsibilities | [c2c31db](https://github.com/FNafisa/awlawiya-Fahad/commit/c2c31dbea6e7e7f32c2c47a91735702d050015ca) |
+| Day 1 – Testing and Verification | [0342605](https://github.com/FNafisa/awlawiya-Fahad/commit/0342605f254b0f364dc7358707fbce640a33e787) |
+| Day 1 – Successful CI Run | [Run #16](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49505120443) |
+| Architecture Documentation | Pending |
+| Docker Compose Verification | Pending |
+| HTTP Smoke Test | Pending |
+| Live Host Port and Image Title | Pending |
+| Reviewed Pull Request | Pending |
+| Failed Regression Test | Pending |
+| Repaired Regression Test | Pending |
+| Tagged Release | Pending |
+| Staging Verification | Pending |
+| Published Image Digest | Pending |
+| Final Commit SHA | Pending |
