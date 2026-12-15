@@ -1,0 +1,39 @@
+name: Awlawiya instructor technical assessment
+
+on:
+  push:
+    branches: ['workshop/**']
+    paths:
+      - 'notebooks/Awlawiya.ipynb'
+      - 'tools/instructor_self_check.py'
+      - '.github/workflows/instructor_assessment.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  assess:
+    name: Run instructor's actual self-check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run assessment against submitted notebook
+        run: python tools/instructor_self_check.py notebooks/Awlawiya.ipynb --out Awlawiya_Technical_Report.txt
+      - name: Print full assessment report
+        run: |
+          echo '===AWLAWIYA_REPORT_BEGIN==='
+          cat Awlawiya_Technical_Report.txt
+          echo '===AWLAWIYA_REPORT_END==='
+      - name: Upload instructor assessment report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: awlawiya-instructor-technical-report
+          path: Awlawiya_Technical_Report.txt
+          if-no-files-found: warn
