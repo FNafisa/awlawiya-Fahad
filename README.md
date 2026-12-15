@@ -2,7 +2,12 @@
 
 **Prepared by:** Fahad Alnafisa  
 **Workshop:** Software Engineering Practices for AI Systems  
-**Program:** SDAIA
+**Program:** SDAIA Academy — Software Engineering Practices for AI Systems
+
+![SDAIA](https://img.shields.io/badge/Program-SDAIA%20Academy-1d7764) ![Python](https://img.shields.io/badge/Python-3.12-blue) ![Workshop](https://img.shields.io/badge/Project-Awlawiya-3156a5)
+
+**Topics:** `SDAIA` · `AI Software Engineering` · `FastAPI` · `Docker Compose` · `CI/CD` · `GitHub Actions`  
+**Submission type:** Individual project (not a team)
 
 ## What this service does
 
@@ -31,7 +36,45 @@ reproducible and deployable service.
 |-----|-------|--------|
 | Day 1 | From a Model to an API Service | ✅ Completed |
 | Day 2 | Docker and Docker Compose | ✅ Completed |
-| Day 3 | CI/CD, Code Review and Release | Pending |
+| Day 3A | Compile gate and intentional threshold regression | ✅ Completed with red/repair evidence |
+| Day 3B | Code quality and human review | 🟡 Technical checks passed; human review pending |
+| Day 3C | Merge, release and digest-verified staging | Pending genuine review and green final checks |
+
+## Repository structure
+
+The notebook is the single editable source of the application and tests. GitHub Actions materializes the executable files as a run artifact; I do not duplicate those generated project files at repository root.
+
+```text
+awlawiya-Fahad/
+├── notebooks/
+│   └── Awlawiya.ipynb             # My Day 1–3 implementation and student notes
+├── .github/
+│   └── workflows/
+│       └── workshop.yml           # Compile, test, Compose and release pipeline
+├── tools/
+│   └── materialize.py             # Generates runnable project from marked cells
+├── README.md                      # Project summary and reproducibility
+├── ARCHITECTURE.md                # Runtime and release diagrams
+├── RUBRIC.md                      # Workshop evidence criteria (reference)
+├── SUBMISSION.md                  # Workshop submission instructions (reference)
+├── docs/                          # Workshop reference material
+├── reference/                     # Starter/reference materials
+└── templates/                     # Workshop templates
+
+GitHub Actions artifact: awlawiya-stage-3/
+├── app/                            # FastAPI, rule, adapter, settings
+├── model/priority.json             # Pre-fitted synthetic model
+├── tests/                          # Unit, API and model behavior tests
+├── scripts/smoke.py                # Runtime HTTP verification
+├── Dockerfile
+├── compose.yaml
+├── .env.example
+├── .dockerignore
+├── pyproject.toml
+└── REVIEW.md                       # Real review evidence / pending state
+```
+
+The generated `awlawiya-stage-3` artifact is produced only when the corresponding GitHub Actions job reaches the artifact-upload step.
 
 ## How to Reproduce
 
@@ -85,16 +128,20 @@ http://127.0.0.1:8081/docs
 Docker execution was verified through GitHub Actions.
 Local Docker execution has not been independently verified.
 
-### Day 3 – Final Reproduction
+### Day 3 — Final Reproduction
 
-The following steps will be completed during the final
-workshop stage.
+Day 3A's controlled regression is complete and documented below. I have restored the correct threshold in the notebook and committed the repair. The Stage 3 workflow passes **14 automated tests**, compilation, Ruff lint/format, and mypy, but its overall result remains blocked by the required human-review decision. A complete Stage 3 artifact, merge, release tag, registry digest and staging verification must not be claimed before those gates actually pass.
 
-1. Open the final merged notebook. *(Pending)*
-2. Open the successful Stage 3 GitHub Actions run. *(Pending)*
-3. Download and extract the `awlawiya-stage-3` artifact. *(Pending)*
-4. Reproduce the service using Docker Compose.
-5. Verify the published image using its exact image digest. *(Pending)*
+Once a real reviewer accepts PR #1, the completion path is:
+1. Record the reviewer's specific comment, my response and actual acceptance in the notebook's `REVIEW.md` cell.
+2. Confirm the matching final PR commit passes every GitHub Actions check, including Docker Compose smoke and the image-label/port check.
+3. Merge the reviewed PR into `main`, then verify the matching commit's own workflow.
+4. Create a new release tag (such as `v1.0.0`) pointing to that verified `main` commit.
+5. Check that the publish job pushes the image to GitHub Container Registry and the fresh staging job verifies the exact `@sha256` image digest over HTTP.
+6. Download and retain the `awlawiya-stage-3` artifact and record the run, release and digest evidence.
+
+**Current release status: not yet published.** The synthetic workshop application is not a permanently hosted production service.
+
 
 ## API Contract
 
@@ -352,6 +399,32 @@ useful because it allowed me to observe the impact of a
 configuration change, investigate the execution logs,
 identify the cause of the failure and verify the correction.
 
+## Day 3 — CI/CD, Review and Release Evidence
+
+### D3.A — Deliberate failure and repair
+
+| Evidence | Result | Link |
+|---|---|---|
+| Python compile step | Passed before `Install and test` | [Workflow run](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49528332480) |
+| Deliberate threshold regression | Expected red: **13 passed, 1 failed** at 0.5 | [Run and commit](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49528601536) |
+| Restored `score >= 0.5` | **14 passed**, Ruff and mypy passed | [Repair run](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49528729652) |
+| Day 2 Compose acceptance | Image build, real HTTP smoke, `127.0.0.1:8081` and OCI title passed | [Verified Compose run](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49526541422) |
+
+The repaired Stage 3 run's **overall** result is not green because the human-review gate explicitly checks for `Reviewer decision: accept`, which is still pending. The test results above are not substitutes for that approval.
+
+### D3.B — Review and static quality
+
+- [Pull Request #1](https://github.com/FNafisa/awlawiya-Fahad/pull/1): open for instructor/peer review, **not merged**.
+- `REVIEW.md` is generated by the notebook and records the failure, repair, test links and production limitations.
+- A real review comment, my response and explicit acceptance are still required. I have not self-approved the PR.
+- All 14 pytest cases, Ruff lint, Ruff formatting and mypy passed in the repaired workflow, prior to the pending review gate.
+
+### D3.C — Image publication
+
+**Not yet verified.** No `v1.0.0` release, GHCR image digest or temporary staging result is claimed. The workflow already contains separate publish and staging jobs, which should only run after a verified review, merge and new release tag.
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the HTTP and release architecture and [Pull Request #1](https://github.com/FNafisa/awlawiya-Fahad/pull/1) for current review status.
+
 ## Architecture and Evidence
 
 ### Separation of Responsibilities
@@ -448,11 +521,11 @@ real-world deployment.
 
 | Evidence | Reference |
 |----------|-----------|
-| Architecture Documentation | Pending |
-| Reviewed Pull Request | Pending |
-| Failed Regression Test | Pending |
-| Repaired Regression Test | Pending |
-| Successful Stage 3 Workflow | Pending |
+| Architecture Documentation | [ARCHITECTURE.md](ARCHITECTURE.md) |
+| Reviewed Pull Request | [PR #1 — awaiting real review](https://github.com/FNafisa/awlawiya-Fahad/pull/1) |
+| Failed Regression Test | [Expected red run](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49528601536) |
+| Repaired Regression Test | [14 tests and static checks passed; reviewer gate pending](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49528729652) |
+| Successful Stage 3 Workflow | Pending real review and green matching commit |
 | Final Merged Notebook | Pending |
 | Tagged Release | Pending |
 | Staging Verification | Pending |
