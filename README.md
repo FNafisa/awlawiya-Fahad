@@ -4,17 +4,28 @@
 
 **This repository is submitted from [`workshop/Fahad`](https://github.com/FNafisa/awlawiya-Fahad/tree/workshop/Fahad), not the unmerged `main` branch.** Start with [FAHAD_SUBMISSION.md](FAHAD_SUBMISSION.md) for the full evidence and submission checklist.
 
-**D3 technical verification:** [GitHub Actions run 49533232539](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49533232539) completed Python compilation, all 14 tests, Docker Compose, live host port / image label checks, and uploaded the `awlawiya-stage-3` artifact (ID `16876146338`). **The run's overall status remains red solely because the required human-review decision is still pending.** Publication and digest-based staging remain gated by that review.
+**D3 verification evidence:** The [latest matching workshop run](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49534524955) verified Python compilation, 14 automated tests, Docker Compose HTTP checks and the Stage 3 artifact. The [instructor's actual technical self-check](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49534524778) passed **45/45 locally assessable points**, with the assessment report available as a separate [GitHub Actions artifact](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49534524778/artifacts/16875747908). External review and tagged release checks are outside this local score.
 
 
 **Prepared by:** Fahad Alnafisa  
 **Workshop:** Software Engineering Practices for AI Systems  
-**Program:** SDAIA Academy — Software Engineering Practices for AI Systems
+**Program:** SDAIA Academy
 
 ![SDAIA](https://img.shields.io/badge/Program-SDAIA%20Academy-1d7764) ![Python](https://img.shields.io/badge/Python-3.12-blue) ![Workshop](https://img.shields.io/badge/Project-Awlawiya-3156a5)
 
 **Topics:** `SDAIA` · `AI Software Engineering` · `FastAPI` · `Docker Compose` · `CI/CD` · `GitHub Actions`  
 **Submission type:** Individual project (not a team)
+
+## Training-program attribution
+
+Awlawiya was developed as my **individual student project** for the three-day **Software Engineering Practices for AI Systems** training workshop under **SDAIA Academy** (December 2026).
+
+The training's [Awlawiya workshop repository](https://github.com/almiyead-rgb/awlawiya-ai-software-workshop) supplied the initial teaching notebook, synthetic pre-fitted model, lab sequence, assessment rubric and CI/CD learning requirements. My contribution was to implement, test, verify and document the learner version across Days 1–3 on the [`workshop/Fahad` branch](https://github.com/FNafisa/awlawiya-Fahad/tree/workshop/Fahad).
+
+**Training-program reference:** [SDAIA Academy on GitHub](https://github.com/SDAIAAcademy)  
+**Workshop source and technical requirements:** [Software Engineering Practices for AI Systems](https://github.com/almiyead-rgb/awlawiya-ai-software-workshop)
+
+This is a student workshop exercise, **not an official SDAIA software product, operational service or endorsement**.
 
 ## What this service does
 
@@ -44,8 +55,8 @@ reproducible and deployable service.
 | Day 1 | From a Model to an API Service | ✅ Completed |
 | Day 2 | Docker and Docker Compose | ✅ Completed |
 | Day 3A | Compile gate and intentional threshold regression | ✅ Completed with red/repair evidence |
-| Day 3B | Code quality and human review | 🟡 Technical checks passed; human review pending |
-| Day 3C | Merge, release and digest-verified staging | Pending genuine review and green final checks |
+| Day 3B | Static quality, assessment and review | ✅ Technical checks and 45/45 local assessment; human reviewer acceptance not yet recorded |
+| Day 3C | Tag, GHCR publication and digest-verified staging | ⏳ Not executed; requires genuine review, verified merge and release |
 
 ## Repository structure
 
@@ -137,7 +148,7 @@ Local Docker execution has not been independently verified.
 
 ### Day 3 — Final Reproduction
 
-Day 3A's controlled regression is complete and documented below. I have restored the correct threshold in the notebook and committed the repair. The Stage 3 workflow passes **14 automated tests**, compilation, Ruff lint/format, and mypy, but its overall result remains blocked by the required human-review decision. A complete Stage 3 artifact, merge, release tag, registry digest and staging verification must not be claimed before those gates actually pass.
+Day 3A's controlled regression is complete and documented below. The threshold has been restored, and the Stage 3 workflow has passed **14 automated tests**, Python compilation, Docker Compose, image-label/port verification, Ruff lint/format and mypy. A downloadable **Stage 3 project artifact has been generated**. The instructor's standalone assessment also achieved **45/45 locally assessed technical points**. The overall release workflow still requires actual human-review acceptance before merging and publishing; there is no verified image digest or staging release.
 
 Once a real reviewer accepts PR #1, the completion path is:
 1. Record the reviewer's specific comment, my response and actual acceptance in the notebook's `REVIEW.md` cell.
@@ -532,9 +543,11 @@ real-world deployment.
 | Reviewed Pull Request | [PR #1 — awaiting real review](https://github.com/FNafisa/awlawiya-Fahad/pull/1) |
 | Failed Regression Test | [Expected red run](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49528601536) |
 | Repaired Regression Test | [14 tests and static checks passed; reviewer gate pending](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49528729652) |
-| Successful Stage 3 Workflow | Pending real review and green matching commit |
-| Final Merged Notebook | Pending |
-| Tagged Release | Pending |
-| Staging Verification | Pending |
-| Published Image Digest | Pending |
-| Final Commit SHA | Pending |
+| Stage 3 build and Docker HTTP verification | [Verified compile, tests, Compose, port, and artifact](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49534524955); review gate not accepted |
+| Instructor technical self-check | [45/45 locally assessed points](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49534524778); excludes separate external and administrative criteria |
+| Stage 3 downloadable project artifact | [Available in the verified GitHub Actions run](https://github.com/FNafisa/awlawiya-Fahad/actions/runs/49534524955) |
+| Final student notebook (submission branch) | [notebooks/Awlawiya.ipynb](notebooks/Awlawiya.ipynb) |
+| Human peer/instructor review | [PR #1](https://github.com/FNafisa/awlawiya-Fahad/pull/1) — no independent acceptance recorded |
+| Tagged release and GHCR digest | Not produced; blocked by human review / merge |
+| Digest-pinned staging verification | Not run; requires a published GHCR image |
+| Submission branch and commit history | [workshop/Fahad](https://github.com/FNafisa/awlawiya-Fahad/tree/workshop/Fahad) |
