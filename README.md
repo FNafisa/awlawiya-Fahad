@@ -16,17 +16,6 @@
 **Topics:** `SDAIA` · `AI Software Engineering` · `FastAPI` · `Docker Compose` · `CI/CD` · `GitHub Actions`  
 **Submission type:** Individual project (not a team)
 
-## Training-program attribution
-
-Awlawiya was developed as my **individual student project** for the three-day **Software Engineering Practices for AI Systems** training workshop under **SDAIA Academy** (December 2026).
-
-The training's [Awlawiya workshop repository](https://github.com/almiyead-rgb/awlawiya-ai-software-workshop) supplied the initial teaching notebook, synthetic pre-fitted model, lab sequence, assessment rubric and CI/CD learning requirements. My contribution was to implement, test, verify and document the learner version across Days 1–3 on the [`workshop/Fahad` branch](https://github.com/FNafisa/awlawiya-Fahad/tree/workshop/Fahad).
-
-**Training-program reference:** [SDAIA Academy on GitHub](https://github.com/SDAIAAcademy)  
-**Workshop source and technical requirements:** [Software Engineering Practices for AI Systems](https://github.com/almiyead-rgb/awlawiya-ai-software-workshop)
-
-This is a student workshop exercise, **not an official SDAIA software product, operational service or endorsement**.
-
 ## What this service does
 
 Awlawiya is a simple AI-based service that helps support teams
@@ -551,3 +540,15 @@ real-world deployment.
 | Tagged release and GHCR digest | Not produced; blocked by human review / merge |
 | Digest-pinned staging verification | Not run; requires a published GHCR image |
 | Submission branch and commit history | [workshop/Fahad](https://github.com/FNafisa/awlawiya-Fahad/tree/workshop/Fahad) |
+
+
+## Training-program attribution
+
+Awlawiya was developed as my **individual student project** for the three-day **Software Engineering Practices for AI Systems** training workshop under **SDAIA Academy** (December 2026).
+
+The training's [Awlawiya workshop repository](https://github.com/almiyead-rgb/awlawiya-ai-software-workshop) supplied the initial teaching notebook, synthetic pre-fitted model, lab sequence, assessment rubric and CI/CD learning requirements. My contribution was to implement, test, verify and document the learner version across Days 1–3 on the [`workshop/Fahad` branch](https://github.com/FNafisa/awlawiya-Fahad/tree/workshop/Fahad).
+
+**Training-program reference:** [SDAIA Academy on GitHub](https://github.com/SDAIAAcademy)  
+**Workshop source and technical requirements:** [Software Engineering Practices for AI Systems](https://github.com/almiyead-rgb/awlawiya-ai-software-workshop)
+
+This is a student workshop exercise, **not an official SDAIA software product, operational service or endorsement**.
